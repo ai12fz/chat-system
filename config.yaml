@@ -1,0 +1,32 @@
+# 聊天系统配置
+server:
+  host: "0.0.0.0"
+  port: 8081
+  mode: "debug"  # debug | release
+
+database:
+  host: "10.10.10.202"
+  port: 5432
+  user: "chat"
+  password: "${DB_PASSWORD}"
+  dbname: "12fz"
+  sslmode: "disable"
+  schema: "chat"
+  max_open: 25
+  max_idle: 10
+
+jwt:
+  secret: "${JWT_SECRET}"
+  access_ttl: 15m
+  refresh_ttl: 720h
+
+websocket:
+  read_timeout: 60s
+  write_timeout: 10s
+  max_message_size: 65536
+  heartbeat_interval: 30s
+
+relay:
+  url: "http://ai.12fz.com:8086"
+  poll_interval: 3s
+  bot_name: "chaogu-ai"
